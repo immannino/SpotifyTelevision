@@ -1,0 +1,31 @@
+version: 2
+updates:
+  # Actions used in .github/workflows. Majors stay ungrouped so each is its own PR.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  # Two independent npm trees (root package-lock.json and worker/package-lock.json).
+  # Minor and patch updates are grouped; each directory still gets its own grouped PR
+  # because the lockfiles are not a workspace. Majors stay ungrouped.
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /worker
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
